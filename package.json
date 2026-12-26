@@ -1,0 +1,130 @@
+{
+  "name": "mc-datapack-quickgen",
+  "displayName": "%displayName%",
+  "description": "%description%",
+  "version": "0.1.0",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onLanguage:mcfunction",
+    "onLanguage:json",
+    "onLanguage:jsonc",
+    "workspaceContains:**/pack.mcmeta",
+    "onCommand:mcDatapackQuickGen.createResourceFile",
+    "onCommand:mcDatapackQuickGen.defineScoreboardDummy",
+    "onCommand:mcDatapackQuickGen.defineScoreboardWithCriteria"
+  ],
+  "main": "./out/extension.js",
+  "l10n": "./l10n",
+  "contributes": {
+    "commands": [
+      {
+        "command": "mcDatapackQuickGen.createResourceFile",
+        "title": "%command.createResourceFile%",
+        "category": "%command.category%"
+      },
+      {
+        "command": "mcDatapackQuickGen.defineScoreboardDummy",
+        "title": "%command.defineScoreboardDummy%",
+        "category": "%command.category%"
+      },
+      {
+        "command": "mcDatapackQuickGen.defineScoreboardWithCriteria",
+        "title": "%command.defineScoreboardWithCriteria%",
+        "category": "%command.category%"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "mcDatapackQuickGen.createResourceFile",
+          "when": "editorLangId == mcfunction || editorLangId == json || editorLangId == jsonc || resourceExtname == .mcfunction || resourceExtname == .json",
+          "group": "mcDatapackQuickGen@1"
+        },
+        {
+          "command": "mcDatapackQuickGen.defineScoreboardDummy",
+          "when": "editorLangId == mcfunction || resourceExtname == .mcfunction",
+          "group": "mcDatapackQuickGen@2"
+        },
+        {
+          "command": "mcDatapackQuickGen.defineScoreboardWithCriteria",
+          "when": "editorLangId == mcfunction || resourceExtname == .mcfunction",
+          "group": "mcDatapackQuickGen@3"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "%config.title%",
+      "properties": {
+        "mcDatapackQuickGen.datapackRoot": {
+          "type": "string",
+          "default": "",
+          "description": "%config.datapackRoot.description%"
+        },
+        "mcDatapackQuickGen.folderConvention": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "singular",
+            "plural"
+          ],
+          "default": "auto",
+          "enumDescriptions": [
+            "%config.folderConvention.auto%",
+            "%config.folderConvention.singular%",
+            "%config.folderConvention.plural%"
+          ],
+          "description": "%config.folderConvention.description%"
+        },
+        "mcDatapackQuickGen.openCreatedFile": {
+          "type": "boolean",
+          "default": false,
+          "description": "%config.openCreatedFile.description%"
+        },
+        "mcDatapackQuickGen.scoreboardTargetFile": {
+          "type": "string",
+          "default": "",
+          "description": "%config.scoreboardTargetFile.description%"
+        },
+        "mcDatapackQuickGen.scoreboardInsertPosition": {
+          "type": "string",
+          "enum": [
+            "end",
+            "start",
+            "line"
+          ],
+          "default": "end",
+          "enumDescriptions": [
+            "%config.scoreboardInsertPosition.end%",
+            "%config.scoreboardInsertPosition.start%",
+            "%config.scoreboardInsertPosition.line%"
+          ],
+          "description": "%config.scoreboardInsertPosition.description%"
+        },
+        "mcDatapackQuickGen.scoreboardInsertLine": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1,
+          "description": "%config.scoreboardInsertLine.description%"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "npm run compile && node --test out/test/*.test.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.7.0"
+  }
+}

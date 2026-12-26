@@ -1,0 +1,21 @@
+{
+  "displayName": "MC Datapack QuickGen",
+  "description": "mcfunction や json 内のソース指定からファイルを自動作成し、設定した mcfunction にスコアボード Objective を定義する拡張機能です。",
+  "command.category": "MC QuickGen",
+  "command.createResourceFile": "ソース指定からリソースファイルを作成",
+  "command.defineScoreboardDummy": "Scoreboard Objective を定義 (dummy)",
+  "command.defineScoreboardWithCriteria": "Scoreboard Objective を定義 (criteria 指定)",
+  "config.title": "MC Datapack QuickGen",
+  "config.datapackRoot.description": "データパックのルートディレクトリ（data/ の親）の明示パス。空の場合は pack.mcmeta または data/ から自動検出します。",
+  "config.folderConvention.description": "データパックのリソースフォルダ命名規約。",
+  "config.folderConvention.auto": "pack.mcmeta（pack_format >= 48 で単数形）や spyglass.json から自動判別します。",
+  "config.folderConvention.singular": "単数形を使用（Minecraft 1.21+: function, predicate, loot_table, tags/function 等）。",
+  "config.folderConvention.plural": "複数形を使用（Minecraft 1.20.6 以前: functions, predicates, loot_tables, tags/functions 等）。",
+  "config.openCreatedFile.description": "新規作成したリソースファイルを自動でエディタで開きます。",
+  "config.scoreboardTargetFile.description": "Scoreboard Objective の定義先 .mcfunction ファイル。リソースID形式（例: my_ns:load）またはデータパック/ワークスペースルートからの相対パス（例: data/my_ns/function/load.mcfunction）を指定します。",
+  "config.scoreboardInsertPosition.description": "Scoreboard Objective 定義コマンドをファイルのどの位置に書き込むかを指定します。",
+  "config.scoreboardInsertPosition.end": "ファイルの最後の行（末尾に追記）",
+  "config.scoreboardInsertPosition.start": "ファイルの先頭行（1行目に挿入）",
+  "config.scoreboardInsertPosition.line": "ファイルの指定の行（scoreboardInsertLine で指定した1始まりの行に挿入）",
+  "config.scoreboardInsertLine.description": "scoreboardInsertPosition が \"line\" のときに挿入する行番号（1始まり）。ファイルの行数を超える場合は末尾に追記します。"
+}

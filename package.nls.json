@@ -1,0 +1,21 @@
+{
+  "displayName": "MC Datapack QuickGen",
+  "description": "Auto-create Minecraft datapack resource files from references and define scoreboard objectives in a configured mcfunction.",
+  "command.category": "MC QuickGen",
+  "command.createResourceFile": "Create Resource File from Reference",
+  "command.defineScoreboardDummy": "Define Scoreboard Objective (dummy)",
+  "command.defineScoreboardWithCriteria": "Define Scoreboard Objective (with criteria)",
+  "config.title": "MC Datapack QuickGen",
+  "config.datapackRoot.description": "Optional explicit path to the datapack root directory (parent of data/). Leave empty to auto-detect from pack.mcmeta or data/.",
+  "config.folderConvention.description": "Datapack resource folder naming convention.",
+  "config.folderConvention.auto": "Auto-detect from pack.mcmeta (pack_format >= 48 uses singular) or spyglass.json.",
+  "config.folderConvention.singular": "Use singular names (Minecraft 1.21+: function, predicate, loot_table, tags/function, ...).",
+  "config.folderConvention.plural": "Use plural names (Minecraft 1.20.6 and earlier: functions, predicates, loot_tables, tags/functions, ...)." ,
+  "config.openCreatedFile.description": "Automatically open newly created resource files in the editor.",
+  "config.scoreboardTargetFile.description": "Target .mcfunction file where scoreboard objectives are written. Accepts a resource ID (e.g. my_ns:load) or a path relative to the datapack/workspace root (e.g. data/my_ns/function/load.mcfunction).",
+  "config.scoreboardInsertPosition.description": "Where in the target .mcfunction file to insert new scoreboard objective definitions.",
+  "config.scoreboardInsertPosition.end": "Last line of the file (append to end).",
+  "config.scoreboardInsertPosition.start": "First line of the file (prepend to top).",
+  "config.scoreboardInsertPosition.line": "Insert at the 1-based line number configured in scoreboardInsertLine.",
+  "config.scoreboardInsertLine.description": "1-based line number used when scoreboardInsertPosition is set to \"line\". If it exceeds the file's line count, the command is appended to the end."
+}
