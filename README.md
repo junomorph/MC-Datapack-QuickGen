@@ -1,5 +1,5 @@
 # MC Datapack QuickGen
-案だけ出してAIにつくらせたAI Slop だという自戒をもって公開している。
+案だけ出してAIにつくらせたAI Slop だという自戒をもって公開している。  
 Minecraft データパック作成を支援する VS Code 拡張機能です。
 
 ## 主な機能
